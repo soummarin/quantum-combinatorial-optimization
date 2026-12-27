@@ -1,0 +1,130 @@
+{
+  "experiment": "noise",
+  "config": {
+    "name": "noise",
+    "type": "grid",
+    "objective": "Compare ideal, finite-shot and noisy simulation, locate the depth beyond which noise outweighs extra expressiveness, and test whether training on the noisy device helps.\n",
+    "assumptions": [
+      "Depolarizing noise after every sx, x and cx gate, plus symmetric readout flips.",
+      "One knob sets the noise, with p1 = p2 / 10 and readout = 2 p2.",
+      "All-to-all connectivity, so no routing overhead."
+    ],
+    "limitations": [
+      "No relaxation, crosstalk, coherent error or drift; real devices behave worse.",
+      "Eight qubits, so that density-matrix simulation stays exact."
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "blocks": [
+      {
+        "instances": [
+          {
+            "kind": "maxcut",
+            "n": 8,
+            "family": [
+              "erdos_renyi",
+              "regular"
+            ],
+            "density": 0.43,
+            "seed": [
+              30,
+              31,
+              32
+            ]
+          }
+        ],
+        "algorithms": [
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "initialization": "transfer",
+              "max_evaluations": 60,
+              "shots": [
+                null,
+                512
+              ],
+              "final_shots": 8192
+            }
+          },
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "initialization": "transfer",
+              "max_evaluations": 60,
+              "shots": 512,
+              "final_shots": 8192,
+              "noise_aware": [
+                true,
+                false
+              ],
+              "noise": [
+                {
+                  "p1": 0.0001,
+                  "p2": 0.001,
+                  "readout": 0.002
+                },
+                {
+                  "p1": 0.0005,
+                  "p2": 0.005,
+                  "readout": 0.01
+                },
+                {
+                  "p1": 0.001,
+                  "p2": 0.01,
+                  "readout": 0.02
+                },
+                {
+                  "p1": 0.002,
+                  "p2": 0.02,
+                  "readout": 0.04
+                },
+                {
+                  "p1": 0.005,
+                  "p2": 0.05,
+                  "readout": 0.1
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:13:19+00:00",
+  "duration_s": 523.6,
+  "workers": 2,
+  "rows": 864,
+  "instances": 6,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

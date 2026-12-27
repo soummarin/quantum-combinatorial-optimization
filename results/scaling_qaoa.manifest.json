@@ -1,0 +1,79 @@
+{
+  "experiment": "scaling_qaoa",
+  "config": {
+    "name": "scaling_qaoa",
+    "type": "grid",
+    "objective": "Measure the cost of simulating QAOA as the number of qubits grows.",
+    "assumptions": [
+      "Runtime covers 50 exact objective evaluations and the final sampling."
+    ],
+    "limitations": [
+      "These are classical simulation times. They say nothing about quantum hardware runtimes."
+    ],
+    "seeds": [
+      0
+    ],
+    "blocks": [
+      {
+        "instances": [
+          {
+            "kind": "maxcut",
+            "n": [
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18
+            ],
+            "family": "erdos_renyi",
+            "density": 0.5,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "algorithms": [
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                3
+              ],
+              "initialization": "transfer",
+              "optimizer": "SPSA",
+              "max_evaluations": 50
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:49:15+00:00",
+  "duration_s": 14.9,
+  "workers": 2,
+  "rows": 48,
+  "instances": 24,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

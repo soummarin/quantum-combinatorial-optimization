@@ -1,0 +1,112 @@
+{
+  "experiment": "initialization",
+  "config": {
+    "name": "initialization",
+    "type": "grid",
+    "objective": "Compare angle initializations, and test whether warm-started QAOA improves on the classical cut it starts from.\n",
+    "assumptions": [
+      "Transfer angles were trained on separate graphs; that offline cost is not charged here.",
+      "The random_cut warm start is a control carrying no useful classical information."
+    ],
+    "limitations": [
+      "Max-Cut with 10 vertices only, noiseless 1024-shot objectives, COBYLA only."
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "blocks": [
+      {
+        "instances": [
+          {
+            "kind": "maxcut",
+            "n": 10,
+            "family": [
+              "erdos_renyi",
+              "regular",
+              "barabasi_albert"
+            ],
+            "density": 0.5,
+            "weighted": [
+              false,
+              true
+            ],
+            "seed": [
+              20,
+              21
+            ]
+          }
+        ],
+        "algorithms": [
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                2,
+                3,
+                5
+              ],
+              "initialization": [
+                "random",
+                "ramp",
+                "interp",
+                "transfer"
+              ],
+              "shots": 1024,
+              "max_evaluations": 200
+            }
+          },
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                2,
+                3
+              ],
+              "initialization": "ramp",
+              "warm_start": [
+                "greedy",
+                "sdp",
+                "random_cut"
+              ],
+              "epsilon": [
+                0.1,
+                0.25,
+                0.4
+              ],
+              "shots": 1024,
+              "max_evaluations": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:44:40+00:00",
+  "duration_s": 135.7,
+  "workers": 2,
+  "rows": 2580,
+  "instances": 12,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

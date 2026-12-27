@@ -1,0 +1,137 @@
+{
+  "experiment": "scaling_classical",
+  "config": {
+    "name": "scaling_classical",
+    "type": "grid",
+    "objective": "Measure classical runtime and quality on Max-Cut far beyond simulable qubit counts.",
+    "assumptions": [
+      "CP-SAT stops at 10 units of deterministic time and then reports an unproven incumbent and a bound.",
+      "Quality is relative to the best cut any method found, because larger optima are not proven."
+    ],
+    "limitations": [
+      "A linearized integer program is not the strongest exact Max-Cut method; SDP branch-and-bound would prove more."
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "blocks": [
+      {
+        "optimum": "unknown",
+        "instances": [
+          {
+            "kind": "maxcut",
+            "n": [
+              10,
+              20,
+              40,
+              60,
+              100,
+              200
+            ],
+            "family": "erdos_renyi",
+            "density": 0.5,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "kind": "maxcut",
+            "n": 20,
+            "family": "regular",
+            "density": 0.158,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "kind": "maxcut",
+            "n": 40,
+            "family": "regular",
+            "density": 0.077,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "kind": "maxcut",
+            "n": 100,
+            "family": "regular",
+            "density": 0.0304,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "kind": "maxcut",
+            "n": 200,
+            "family": "regular",
+            "density": 0.0151,
+            "seed": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "algorithms": [
+          {
+            "algorithm": "cp_sat",
+            "grid": {
+              "work_limit": 10.0
+            }
+          },
+          {
+            "algorithm": "greedy"
+          },
+          {
+            "algorithm": "random_sampling",
+            "grid": {
+              "samples": 1024
+            }
+          },
+          {
+            "algorithm": "simulated_annealing"
+          },
+          {
+            "algorithm": "genetic_algorithm"
+          },
+          {
+            "algorithm": "goemans_williamson"
+          }
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:49:32+00:00",
+  "duration_s": 250.7,
+  "workers": 2,
+  "rows": 420,
+  "instances": 30,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "experiment": "success_probability",
+  "config": {
+    "name": "success_probability",
+    "type": "success_probability",
+    "objective": "Estimate how the chance of sampling an optimal cut decays with size at fixed depth, against uniform random sampling.\n",
+    "assumptions": [
+      "Transferred angles are used without per-instance training, so no tuning cost is hidden."
+    ],
+    "limitations": [
+      "An exponent fitted on 6 to 18 qubits need not hold asymptotically.",
+      "Noiseless probabilities."
+    ],
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "instances": [
+      {
+        "kind": "maxcut",
+        "n": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "family": "erdos_renyi",
+        "density": 0.5,
+        "weighted": true,
+        "seed": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:12:58+00:00",
+  "duration_s": 11.3,
+  "workers": 2,
+  "rows": 700,
+  "instances": 140,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

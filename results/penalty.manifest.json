@@ -1,0 +1,88 @@
+{
+  "experiment": "penalty",
+  "config": {
+    "name": "penalty",
+    "type": "penalty",
+    "objective": "Find by exhaustive enumeration which penalty strengths keep the QUBO ground state feasible and optimal, and what they cost in energy range.\n",
+    "assumptions": [
+      "Factors multiply each problem's provably safe default penalty."
+    ],
+    "limitations": [
+      "Enumeration restricts this to encodings of at most 15 qubits."
+    ],
+    "factors": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "instances": [
+      {
+        "kind": "tsp",
+        "n": 4,
+        "seed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "jobshop",
+        "num_jobs": 2,
+        "num_machines": 2,
+        "max_duration": 2,
+        "seed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "coloring",
+        "n": 4,
+        "family": "erdos_renyi",
+        "density": 0.6,
+        "num_colors": 3,
+        "seed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:12:53+00:00",
+  "duration_s": 2.6,
+  "workers": 2,
+  "rows": 144,
+  "instances": 16,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}

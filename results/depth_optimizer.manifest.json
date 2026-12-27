@@ -1,0 +1,96 @@
+{
+  "experiment": "depth_optimizer",
+  "config": {
+    "name": "depth_optimizer",
+    "type": "grid",
+    "objective": "Measure how QAOA quality depends on circuit depth and on the classical optimizer when the starting angles are uninformed, with exact and with 1024-shot objectives.\n",
+    "assumptions": [
+      "Every optimizer gets the same cap of 200 objective evaluations, finite differences included.",
+      "Random initial angles expose sensitivity to local minima."
+    ],
+    "limitations": [
+      "Max-Cut with 10 vertices only.",
+      "Optimizers may stop before the cap; the evaluations actually used are recorded."
+    ],
+    "store_history": true,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "blocks": [
+      {
+        "instances": [
+          {
+            "kind": "maxcut",
+            "n": 10,
+            "family": [
+              "erdos_renyi",
+              "regular",
+              "barabasi_albert"
+            ],
+            "density": 0.5,
+            "weighted": [
+              false,
+              true
+            ],
+            "seed": [
+              10,
+              11
+            ]
+          }
+        ],
+        "algorithms": [
+          {
+            "algorithm": "qaoa",
+            "grid": {
+              "depth": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "optimizer": [
+                "COBYLA",
+                "NELDER_MEAD",
+                "L_BFGS_B",
+                "SPSA"
+              ],
+              "initialization": "random",
+              "shots": [
+                null,
+                1024
+              ],
+              "max_evaluations": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "started_utc": "2026-12-24T20:39:34+00:00",
+  "duration_s": 302.8,
+  "workers": 2,
+  "rows": 2400,
+  "instances": 12,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu_count": 2,
+    "memory_gib": 7.8,
+    "packages": {
+      "qopti": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "pandas": "3.1.2",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4",
+      "ortools": "9.15.6755"
+    },
+    "source_hash": "8e1b69736c294ba4"
+  }
+}
