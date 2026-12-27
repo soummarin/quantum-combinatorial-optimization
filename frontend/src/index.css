@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-ink: #10203a;
+  --color-muted: #56637a;
+  --color-rule: #d5dbe4;
+  --color-wash: #eff3f8;
+  --color-accent: #1b64be;
+  --color-exact: #257de0;
+  --color-heuristic: #f47230;
+  --color-ideal: #00b894;
+  --color-noisy: #f2a600;
+  --color-hardware: #ee7fac;
+  --color-critical: #b92b2c;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1 { @apply text-3xl font-semibold tracking-tight text-balance; line-height: 1.15; }
+  h2 { @apply text-xl font-semibold tracking-tight; }
+  h3 { @apply text-base font-semibold; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .button { @apply inline-flex cursor-pointer items-center justify-center bg-ink px-4 py-2 font-medium text-white hover:bg-accent disabled:cursor-not-allowed disabled:bg-muted; }
+  .button-quiet { @apply inline-flex cursor-pointer items-center border border-rule bg-white px-3 py-1.5 text-sm font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-muted; }
+  .field { @apply w-full border border-rule bg-white px-2.5 py-1.5 text-ink; }
+  .link { @apply cursor-pointer text-accent underline decoration-rule underline-offset-4 hover:decoration-accent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
