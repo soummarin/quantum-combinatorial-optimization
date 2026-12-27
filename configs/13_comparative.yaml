@@ -1,0 +1,41 @@
+name: comparative
+type: grid
+objective: >
+  Answer the research question: compare QAOA with classical methods across graph
+  structures, on identical instances and objectives, ideal and noisy.
+assumptions:
+  - Every instance has a proven optimum.
+  - Quality of one draw (expected ratio) is reported next to best-of-many-shots, because on
+    12 vertices 1024 random samples already cover much of the space.
+limitations:
+  - At most 12 qubits ideal and 8 noisy. Results do not extrapolate to larger sizes.
+seeds: [0, 1, 2, 3, 4]
+blocks:
+  - instances:
+      - {kind: maxcut, n: 12, family: [erdos_renyi, regular, barabasi_albert, watts_strogatz], density: [0.3, 0.7], weighted: [false, true], seed: [60, 61, 62]}
+    algorithms:
+      - {algorithm: cp_sat}
+      - {algorithm: greedy}
+      - {algorithm: random_sampling, grid: {samples: 1024}}
+      - {algorithm: simulated_annealing}
+      - {algorithm: genetic_algorithm}
+      - {algorithm: goemans_williamson}
+      - algorithm: qaoa
+        grid: {depth: [1, 3, 5], initialization: transfer, shots: 1024, final_shots: 1024, max_evaluations: 100}
+  - instances:
+      - {kind: maxcut, n: 8, family: [erdos_renyi, regular, barabasi_albert, watts_strogatz], density: 0.45, weighted: true, seed: [60, 61, 62]}
+    algorithms:
+      - {algorithm: cp_sat}
+      - {algorithm: greedy}
+      - {algorithm: random_sampling, grid: {samples: 1024}}
+      - {algorithm: simulated_annealing}
+      - {algorithm: genetic_algorithm}
+      - {algorithm: goemans_williamson}
+      - algorithm: qaoa
+        grid:
+          depth: [1, 3]
+          initialization: transfer
+          shots: 512
+          final_shots: 1024
+          max_evaluations: 60
+          noise: [null, {p1: 0.001, p2: 0.01, readout: 0.02}]

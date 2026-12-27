@@ -1,0 +1,19 @@
+name: depth_optimizer
+type: grid
+objective: >
+  Measure how QAOA quality depends on circuit depth and on the classical optimizer when
+  the starting angles are uninformed, with exact and with 1024-shot objectives.
+assumptions:
+  - Every optimizer gets the same cap of 200 objective evaluations, finite differences included.
+  - Random initial angles expose sensitivity to local minima.
+limitations:
+  - Max-Cut with 10 vertices only.
+  - Optimizers may stop before the cap; the evaluations actually used are recorded.
+store_history: true
+seeds: [0, 1, 2, 3, 4]
+blocks:
+  - instances:
+      - {kind: maxcut, n: 10, family: [erdos_renyi, regular, barabasi_albert], density: 0.5, weighted: [false, true], seed: [10, 11]}
+    algorithms:
+      - algorithm: qaoa
+        grid: {depth: [1, 2, 3, 4, 5], optimizer: [COBYLA, NELDER_MEAD, L_BFGS_B, SPSA], initialization: random, shots: [null, 1024], max_evaluations: 200}

@@ -1,0 +1,14 @@
+name: resources
+type: resources
+objective: Count qubits, two-qubit gates and depth per problem and device topology.
+assumptions:
+  - One QAOA layer, compiled to {rz, sx, x, cx} at optimization level 2 with a fixed seed.
+limitations:
+  - Routing is heuristic, so counts are upper bounds on what a better compiler may reach.
+depth: 1
+connectivities: [full, line, heavy_hex]
+instances:
+  - {kind: maxcut, n: [4, 8, 12, 16, 24, 32, 48], family: erdos_renyi, density: 0.5, seed: 0}
+  - {kind: tsp, n: [4, 5, 6, 7, 8], seed: 0}
+  - {kind: coloring, n: [4, 6, 8, 10, 12], family: erdos_renyi, density: 0.5, num_colors: 4, seed: 0}
+  - {kind: jobshop, num_jobs: [2, 3, 4], num_machines: [2, 3], max_duration: 2, seed: 0}

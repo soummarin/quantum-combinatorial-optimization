@@ -1,0 +1,19 @@
+name: initialization
+type: grid
+objective: >
+  Compare angle initializations, and test whether warm-started QAOA improves on the
+  classical cut it starts from.
+assumptions:
+  - Transfer angles were trained on separate graphs; that offline cost is not charged here.
+  - The random_cut warm start is a control carrying no useful classical information.
+limitations:
+  - Max-Cut with 10 vertices only, noiseless 1024-shot objectives, COBYLA only.
+seeds: [0, 1, 2, 3, 4]
+blocks:
+  - instances:
+      - {kind: maxcut, n: 10, family: [erdos_renyi, regular, barabasi_albert], density: 0.5, weighted: [false, true], seed: [20, 21]}
+    algorithms:
+      - algorithm: qaoa
+        grid: {depth: [1, 2, 3, 5], initialization: [random, ramp, interp, transfer], shots: 1024, max_evaluations: 200}
+      - algorithm: qaoa
+        grid: {depth: [1, 2, 3], initialization: ramp, warm_start: [greedy, sdp, random_cut], epsilon: [0.1, 0.25, 0.4], shots: 1024, max_evaluations: 200}

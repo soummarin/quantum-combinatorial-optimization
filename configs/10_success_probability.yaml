@@ -1,0 +1,13 @@
+name: success_probability
+type: success_probability
+objective: >
+  Estimate how the chance of sampling an optimal cut decays with size at fixed depth,
+  against uniform random sampling.
+assumptions:
+  - Transferred angles are used without per-instance training, so no tuning cost is hidden.
+limitations:
+  - An exponent fitted on 6 to 18 qubits need not hold asymptotically.
+  - Noiseless probabilities.
+depths: [1, 2, 3, 4, 5]
+instances:
+  - {kind: maxcut, n: [6, 8, 10, 12, 14, 16, 18], family: erdos_renyi, density: 0.5, weighted: true, seed: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]}

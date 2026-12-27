@@ -1,0 +1,17 @@
+name: mitigation
+type: mitigation
+objective: >
+  Measure how well readout inversion and zero-noise extrapolation recover the noiseless
+  expected cut, at an equal total number of shots per method.
+assumptions:
+  - Readout errors are uncorrelated between qubits, which holds exactly in this noise model.
+  - Folding cx gates scales the dominant two-qubit error.
+limitations:
+  - Mitigation corrects expectation values; it does not improve sampled bitstrings.
+  - The simulated noise matches the assumptions of the methods, which flatters them.
+total_shots: 24576
+depths: [1, 3]
+two_qubit_errors: [0.005, 0.01, 0.02, 0.05]
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - {kind: maxcut, n: 8, family: [erdos_renyi, regular], density: 0.43, seed: [30, 31, 32]}

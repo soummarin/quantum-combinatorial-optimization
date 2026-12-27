@@ -1,0 +1,14 @@
+name: scaling_qaoa
+type: grid
+objective: Measure the cost of simulating QAOA as the number of qubits grows.
+assumptions:
+  - Runtime covers 50 exact objective evaluations and the final sampling.
+limitations:
+  - These are classical simulation times. They say nothing about quantum hardware runtimes.
+seeds: [0]
+blocks:
+  - instances:
+      - {kind: maxcut, n: [4, 6, 8, 10, 12, 14, 16, 18], family: erdos_renyi, density: 0.5, seed: [0, 1, 2]}
+    algorithms:
+      - algorithm: qaoa
+        grid: {depth: [1, 3], initialization: transfer, optimizer: SPSA, max_evaluations: 50}

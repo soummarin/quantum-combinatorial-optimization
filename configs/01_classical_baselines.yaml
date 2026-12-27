@@ -1,0 +1,42 @@
+name: classical_baselines
+type: grid
+objective: >
+  Verify that independent exact methods agree on every problem, and measure how close
+  each heuristic gets on instances with a proven optimum.
+assumptions:
+  - CP-SAT optimality proofs provide the reference optimum and are cross-checked by enumeration or Held-Karp.
+  - All methods run single-threaded.
+limitations:
+  - Heuristic parameters are fixed in advance and not tuned per problem.
+seeds: [0, 1, 2, 3, 4]
+blocks:
+  - instances:
+      - {kind: maxcut, n: [12, 18], family: [erdos_renyi, regular, barabasi_albert], density: [0.3, 0.6], weighted: [false, true], seed: [0, 1]}
+    algorithms:
+      - {algorithm: enumeration}
+      - {algorithm: cp_sat}
+      - {algorithm: greedy}
+      - {algorithm: random_sampling, grid: {samples: 1024}}
+      - {algorithm: simulated_annealing}
+      - {algorithm: genetic_algorithm}
+      - {algorithm: goemans_williamson}
+  - instances:
+      - {kind: coloring, n: [7, 8], family: [erdos_renyi, watts_strogatz], density: [0.4, 0.6], seed: [0, 1]}
+      - {kind: jobshop, num_jobs: [3], num_machines: [3], max_duration: 5, seed: [0, 1, 2, 3, 4, 5]}
+    algorithms:
+      - {algorithm: enumeration}
+      - {algorithm: cp_sat}
+      - {algorithm: greedy}
+      - {algorithm: random_sampling, grid: {samples: 1024}}
+      - {algorithm: simulated_annealing}
+      - {algorithm: genetic_algorithm}
+  - instances:
+      - {kind: tsp, n: [7, 9], seed: [0, 1, 2, 3, 4]}
+    algorithms:
+      - {algorithm: enumeration}
+      - {algorithm: held_karp}
+      - {algorithm: cp_sat}
+      - {algorithm: greedy}
+      - {algorithm: random_sampling, grid: {samples: 1024}}
+      - {algorithm: simulated_annealing}
+      - {algorithm: genetic_algorithm}

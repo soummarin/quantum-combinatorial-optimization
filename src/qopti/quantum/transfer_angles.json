@@ -1,0 +1,86 @@
+{
+  "description": "Dimensionless [gammas, betas]",
+  "training_instances": [
+    "maxcut-8-97e4ca71bf",
+    "maxcut-8-a3ed2232e3",
+    "maxcut-8-bcc53ba5dd",
+    "maxcut-8-6c69dba34a",
+    "maxcut-8-2eabb82733",
+    "maxcut-8-c402c20496",
+    "maxcut-8-6abddc3aef",
+    "maxcut-8-655ad550d5",
+    "maxcut-8-f4fe811d48",
+    "maxcut-8-2034d6bdc4",
+    "maxcut-8-cfea552729",
+    "maxcut-8-6dbf257f44",
+    "maxcut-8-3587b5f19f",
+    "maxcut-8-413deb98ab",
+    "maxcut-8-c1f7dc887b",
+    "maxcut-8-62b3852fcf",
+    "maxcut-10-8e599bb133",
+    "maxcut-10-152364142a",
+    "maxcut-10-c34710af38",
+    "maxcut-10-7843f75b7a",
+    "maxcut-10-7e60eb8d0b",
+    "maxcut-10-4b5fa39eab",
+    "maxcut-10-a1fda4a0b3",
+    "maxcut-10-2dd07270dc",
+    "maxcut-10-b347e26a96",
+    "maxcut-10-afa571745c",
+    "maxcut-10-4b73d45487",
+    "maxcut-10-2d8b0c0f8f",
+    "maxcut-10-2db5aea967",
+    "maxcut-10-85307cb6d6",
+    "maxcut-10-78943f0355",
+    "maxcut-10-1424b13e28"
+  ],
+  "training_mean_expected_ratio": {
+    "1": 0.799331,
+    "2": 0.865357,
+    "3": 0.90004,
+    "4": 0.923414,
+    "5": 0.940229
+  },
+  "angles": {
+    "1": [
+      0.482609,
+      0.330553
+    ],
+    "2": [
+      0.379191,
+      0.737115,
+      0.451378,
+      0.260847
+    ],
+    "3": [
+      0.323479,
+      0.633109,
+      0.766537,
+      0.489024,
+      0.34651,
+      0.193811
+    ],
+    "4": [
+      0.293591,
+      0.574451,
+      0.668308,
+      0.776894,
+      0.514332,
+      0.391645,
+      0.282973,
+      0.16926
+    ],
+    "5": [
+      0.271822,
+      0.5304,
+      0.594983,
+      0.675622,
+      0.783524,
+      0.522175,
+      0.401302,
+      0.31579,
+      0.249331,
+      0.142202
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+name: penalty
+type: penalty
+objective: >
+  Find by exhaustive enumeration which penalty strengths keep the QUBO ground state
+  feasible and optimal, and what they cost in energy range.
+assumptions:
+  - Factors multiply each problem's provably safe default penalty.
+limitations:
+  - Enumeration restricts this to encodings of at most 15 qubits.
+factors: [0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.5, 2.0]
+instances:
+  - {kind: tsp, n: 4, seed: [0, 1, 2, 3, 4, 5]}
+  - {kind: jobshop, num_jobs: 2, num_machines: 2, max_duration: 2, seed: [0, 1, 2, 3, 4, 5]}
+  - {kind: coloring, n: 4, family: erdos_renyi, density: 0.6, num_colors: 3, seed: [1, 2, 3, 4]}

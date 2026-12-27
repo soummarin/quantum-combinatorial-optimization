@@ -1,0 +1,26 @@
+name: constrained_qaoa
+type: grid
+objective: >
+  Test whether penalty-based QAOA produces feasible and optimal solutions for coloring,
+  TSP and job-shop scheduling, and how depth, penalty strength and CVaR change that.
+assumptions:
+  - Samples are decoded without repair; every violated constraint counts as infeasible.
+  - Uniform random bitstrings are the reference for the optimum probability.
+limitations:
+  - Encodings of 9 to 16 qubits only. All of these instances are trivial classically.
+  - No constraint-preserving mixers.
+seeds: [0, 1, 2]
+blocks:
+  - instances:
+      - {kind: tsp, n: 4, seed: [0, 1, 2, 3]}
+      - {kind: jobshop, num_jobs: 2, num_machines: 2, max_duration: 2, seed: [0, 1, 2, 3]}
+      - {kind: coloring, n: 4, family: erdos_renyi, density: 0.6, num_colors: 3, mode: decision, seed: [1, 2, 3]}
+      - {kind: coloring, n: 3, family: erdos_renyi, density: 0.7, num_colors: 3, mode: min_colors, seed: [1, 2]}
+    algorithms:
+      - algorithm: qaoa
+        grid: {depth: [1, 2, 3, 5], initialization: ramp, max_evaluations: 200, shots: 2048, penalty_factor: [0.5, 1.0, 2.0], cvar_alpha: [1.0, 0.25]}
+  - instances:
+      - {kind: tsp, n: 5, seed: [0, 1]}
+    algorithms:
+      - algorithm: qaoa
+        grid: {depth: [1, 3], initialization: ramp, max_evaluations: 200, shots: 2048, penalty_factor: 1.0}

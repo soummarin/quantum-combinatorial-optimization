@@ -1,0 +1,26 @@
+name: adaptive
+type: adaptive
+objective: >
+  Test whether adaptively choosing depth, initialization, optimizer and shots beats fixed
+  configurations at equal quantum budget.
+assumptions:
+  - Budget is counted in layer-shots (shots x depth), including scoring shots.
+  - The tuned comparator is selected on tuning instances only and scored on test instances.
+  - The primary comparisons and the default configuration were fixed before the first run.
+  - The ablation without transferred angles was added after seeing first results and is exploratory.
+limitations:
+  - Noiseless finite-shot simulation of Max-Cut with 10 vertices.
+  - The offline cost of tuning and of training transfer angles is not in the budget.
+default: p=3 ramp COBYLA
+budgets: [30000, 100000, 300000]
+seeds: [0, 1, 2]
+fixed_shots: 512
+arms:
+  depth: [1, 2, 3, 4]
+  initialization: [random, ramp, transfer]
+  optimizer: [COBYLA, SPSA]
+tuning_instances:
+  - {kind: maxcut, n: 10, family: [erdos_renyi, regular, barabasi_albert, watts_strogatz], density: 0.5, weighted: [false, true], seed: 40}
+test_instances:
+  - {kind: maxcut, n: 10, family: [erdos_renyi, regular, barabasi_albert, watts_strogatz], density: 0.5, weighted: true, seed: [50, 51, 52, 53]}
+  - {kind: maxcut, n: 10, family: erdos_renyi, density: 0.5, weighted: false, seed: [50, 51, 52, 53, 54, 55, 56, 57]}
