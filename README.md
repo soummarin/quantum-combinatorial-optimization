@@ -14,7 +14,7 @@ QOpti benchmarks quantum and classical algorithms on combinatorial optimization 
 
 ![Demo of the main pages](docs/demo/demo.gif)
 
-Recorded from the local dashboard. The Lab step generates a graph and runs QAOA on a simulator.
+Recorded from the local dashboard. The Lab step generates a graph and runs QAOA on a simulator. Waiting time is cut.
 
 ## Main findings
 
